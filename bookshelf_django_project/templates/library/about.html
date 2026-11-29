@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}About | Bookshelf{% endblock %}
+{% block content %}
+<section class="about-intro">
+    <div>
+        <h1>About Bookshelf</h1>
+        <p>This page has no dynamic data. It practises plain template loading and serving static files: the stylesheet, the logo and images all come from the <code>static/</code> folder.</p>
+        <div class="static-card">
+            <h3>Static files used on this site</h3>
+            <ul>
+                <li><code>static/css/style.css</code></li>
+                <li><code>static/images/logo.svg</code></li>
+                <li><code>static/images/hero.jpg</code></li>
+            </ul>
+        </div>
+    </div>
+    <div class="about-art" aria-label="Three colourful books">
+        <span class="book-bar yellow"></span>
+        <span class="book-bar white"></span>
+        <span class="book-bar coral"></span>
+    </div>
+</section>
+
+<div class="code-panel">
+    <code><span>settings.py</span> STATIC_URL = '/static/'; STATICFILES_DIRS = [BASE_DIR / 'static']<br>
+    <span>template</span> {% templatetag openblock %} load static {% templatetag closeblock %} &lt;link rel="stylesheet" href="{% templatetag openbrace %}{% templatetag openblock %} static 'css/style.css' {% templatetag closeblock %}{% templatetag closebrace %}"&gt;<br>
+    <span>urls.py</span> path('about/', views.about, name='about')</code>
+</div>
+{% endblock %}

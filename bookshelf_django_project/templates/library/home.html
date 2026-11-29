@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home | Bookshelf{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <h1>Welcome to Bookshelf 📚</h1>
+        <p>A tiny Django site for practising URL routing, template rendering with context data, and static file serving.</p>
+        <a class="button" href="{% url 'book_list' %}">Browse all books →</a>
+    </div>
+    <div class="hero-art" aria-label="Three colourful books">
+        <span class="book-bar yellow"></span>
+        <span class="book-bar white"></span>
+        <span class="book-bar coral"></span>
+    </div>
+</section>
+
+<section class="featured-section">
+    <h2>Featured books</h2>
+    <div class="book-cards">
+        {% for book in featured %}
+        <article class="book-card">
+            <div class="book-cover {{ book.cover_color }}">📖</div>
+            <h3>{{ book.title }}</h3>
+            <p>{{ book.author }}</p>
+            <a href="{% url 'book_detail' book.id %}">View details</a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="code-panel">
+    <code><span>urls.py</span> path('', views.home, name='home')<br>
+    <span>views.py</span> return render(request, 'library/home.html', {'featured': books[:3]})</code>
+</div>
+{% endblock %}

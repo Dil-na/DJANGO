@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}All Books | Bookshelf{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <h1>All Books</h1>
+    <p>Rendered with <code>{% templatetag openblock %} for book in books {% templatetag closeblock %}</code> from a list of dictionaries.</p>
+</section>
+
+<div class="table-wrap">
+    <table class="books-table">
+        <thead>
+            <tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Year</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.id }}</td>
+                <td><strong>{{ book.title }}</strong></td>
+                <td>{{ book.author }}</td>
+                <td><span class="category">{{ book.category }}</span></td>
+                <td>{{ book.year }}</td>
+                <td><a href="{% url 'book_detail' book.id %}">Details</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="code-panel">
+    <code><span>views.py</span> books = [{'id': 1, 'title': 'Python Crash Course', 'author': 'Eric Matthes', ...}, ...]<br>
+    <span>urls.py</span> path('books/', views.book_list, name='book_list')</code>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Book not found | Bookshelf{% endblock %}
+{% block content %}
+<section class="not-found">
+    <h1>Book not found</h1>
+    <p>Sorry, we couldn't find that book.</p>
+    <a class="button" href="{% url 'book_list' %}">Back to all books</a>
+</section>
+{% endblock %}
