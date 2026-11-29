@@ -1,22 +1,16 @@
 {% extends 'student/base.html' %}
-{% load static %}
+{% load static%}
 {% block title %}Students page{% endblock %}
 {% block contents %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Details</title>
-    <link rel="stylesheet" href="{%static 'css/student.css'%}">
-<body>
-</head>
-<body>
+<a href="{% url 'add_student' %}">Add student</a>
     {% for student in students %}
-    <h2>Name: {{student.name}}</h2>
-    <h2>Age: {{student.age}}</h2>
-    <h2>Course: {{student.course}}</h2>
-    <hr>
+        <h2>
+            Name: 
+            <a href="/students/{{student.id}}">{{student.name}}</a>
+            <a href="/students/{{student.id}}/edit">Edit</a>
+            <a href="/students/{{student.id}}/delete">Delete</a>
+        </h2>
+        <hr>
     {% endfor %}
     <img src="{% static 'images\moon.jpg' %}" alt="">
 </body>

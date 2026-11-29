@@ -1,24 +1,32 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/student.css'%}">
+
+    <link rel="stylesheet" href="{% static 'css/student.css' %}">
 </head>
 <body>
+
     <header>
         <h2>Moon</h2>
+
         <nav>
-            <a href="">Home</a>
-            <a href="">About</a>
-            <a href="/students">Students</a>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'student' %}">Students</a>
         </nav>
     </header>
+
     {% block contents %}{% endblock %}
+
     <footer>
         Moon@2026
     </footer>
+
 </body>
 </html>

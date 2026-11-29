@@ -1,0 +1,21 @@
+{% extends 'student/base.html' %}
+{% block title %}Students page{% endblock %}
+{% block contents %}
+<form action="" method="post">
+    {% csrf_token %}
+
+    <label for="">Name: </label>
+    <input type="text" name="name" id="" value="{{ student.name }}" />
+    <br>
+
+    <label for="">Age: </label>
+    <input type="number" name="age" id="" value="{{ student.age }}" />
+    <br>
+
+    <label for="">Course: </label>
+    <input type="text" name="course" id="" value="{{ student.course }}" />
+    <br>
+
+    <p><input type="submit" value="Edit student" /></p>
+</form>
+{% endblock %}

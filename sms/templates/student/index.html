@@ -6,6 +6,7 @@
         <h2>
             Name:
             <a href="/students/{{student.name}}">{{student.name}}</a>
+            <a href="{% url 'student' %}">Students</a>
         </h2>
         <hr>
         {% endfor %}
