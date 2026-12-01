@@ -1,9 +1,13 @@
 
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
-from .models import student
+from .models import student, Course
 
-
+student_data= [
+    {'name': 'John', 'age': 20, 'course': 'Math'},
+    {'name': 'Jane', 'age': 22, 'course': 'Science'},
+    {'name': 'Bob', 'age': 19, 'course': 'History'}
+]
 # Home page
 def home(request):
     return render(request, 'student/index.html')
@@ -34,10 +38,12 @@ def get_student_using_name(request, name):
 
 # Add student
 def add_student(request):
+    courses = Course.objects.all()
     if request.method == 'POST':
         name = request.POST['name']
         age = int(request.POST['age'])
         course = request.POST['course']
+        course = Course.objects.get(id=course)
 
         student.objects.create(
             name=name,
@@ -47,7 +53,7 @@ def add_student(request):
 
         return redirect('student')
 
-    return render(request, 'student/add_student.html')
+    return render(request, 'student/add_student.html', {'courses': courses})
 
 
 # Delete student
@@ -59,15 +65,16 @@ def delete_student(request, id):
 
 # Edit student
 def edit_student(request, id):
+    courses = Course.objects.all()
     std = student.objects.get(id=id)
 
     if request.method == 'POST':
         std.name = request.POST['name']
         std.age = int(request.POST['age'])
-        std.course = request.POST['course']
+        std.course = Course.objects.get(id=request.POST['course'])
 
         std.save()
 
         return redirect('student')
 
-    return render(request, 'student/edit_student.html', {'student': std})
+    return render(request, 'student/edit_student.html', {'student': std,'courses': Course,'is logged in': false})

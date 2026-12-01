@@ -13,9 +13,21 @@
     <br>
 
     <label for="">Course: </label>
-    <input type="text" name="course" id="" value="{{ student.course }}" />
+    <select name="course" id="">
+        <option value="" disabled>Select a course</option>
+        {% for course in courses %}
+            <option value="{{ course.id }}" {% if student.course.id == course.id %}selected{% endif %}>
+                {{ course.name }}
+            </option>
+        {% endfor %}
+    </select>
     <br>
 
     <p><input type="submit" value="Edit student" /></p>
 </form>
+{ if is_logged_in %}
+    user logged in
+{% else %}
+    user not logged in
+{% endif %}
 {% endblock %}
