@@ -2,7 +2,7 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from .models import student, Course
-
+from .forms import StudentForm
 student_data= [
     {'name': 'John', 'age': 20, 'course': 'Math'},
     {'name': 'Jane', 'age': 22, 'course': 'Science'},
@@ -37,28 +37,22 @@ def get_student(request, id):
 
 # Search student using name
 def get_student_using_name(request, name):
-    std = student.objects.filter(name=name).first()
+    std=None
+    # std = student.objects.filter(name=name).first()
     return render(request, 'student/student.html', {'student': std})
 
 
 # Add student
 def add_student(request):
-    courses = Course.objects.all()
+    
     if request.method == 'POST':
-        name = request.POST['name']
-        age = int(request.POST['age'])
-        course = request.POST['course']
-        course = Course.objects.get(id=course)
-
-        student.objects.create(
-            name=name,
-            age=age,
-            course=course
-        )
-
-        return redirect('student')
-
-    return render(request, 'student/add_student.html', {'courses': courses})
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('student')
+        else:
+            form = StudentForm()
+    return render(request, 'student/add_student.html', {'form': form})
 
 
 # Delete student
@@ -70,16 +64,14 @@ def delete_student(request, id):
 
 # Edit student
 def edit_student(request, id):
-    courses = Course.objects.all()
     std = student.objects.get(id=id)
 
     if request.method == 'POST':
-        std.name = request.POST['name']
-        std.age = int(request.POST['age'])
-        std.course = Course.objects.get(id=request.POST['course'])
+        form = StudentForm(request.POST, instance=std)
+        if form.is_valid():
+            form.save()
+            return redirect('student')
+    else:
+        form = StudentForm(instance=std)
 
-        std.save()
-
-        return redirect('student')
-
-    return render(request, 'student/edit_student.html', {'student': std,'courses': Course,'is logged in': False})
+    return render(request, 'student/edit_student.html', {'form': form})

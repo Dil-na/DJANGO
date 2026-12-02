@@ -4,25 +4,7 @@
 <form action="" method="post">
     {% csrf_token %}
 
-    <label for="">Name: </label>
-    <input type="text" name="name" id="" value="{{ student.name }}" />
-    <br>
-
-    <label for="">Age: </label>
-    <input type="number" name="age" id="" value="{{ student.age }}" />
-    <br>
-
-    <label for="">Course: </label>
-    <select name="course" id="">
-        <option value="" disabled>Select a course</option>
-        {% for course in courses %}
-            <option value="{{ course.id }}" {% if student.course.id == course.id %}selected{% endif %}>
-                {{ course.name }}
-            </option>
-        {% endfor %}
-    </select>
-    <br>
-
+    {{form.as_p}}
     <p><input type="submit" value="Edit student" /></p>
 </form>
 { if is_logged_in %}
