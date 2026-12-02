@@ -21,7 +21,12 @@ def about(request):
 # Display all students
 def students(request):
     student_data = student.objects.all()
-    return render(request, 'student/students.html', {'students': student_data})
+    courses = Course.objects.all()
+    course_id = request.GET.get('course', None)
+    if course_id:
+        course = Course.objects.get(id=course_id)
+        student_data = student.objects.filter(course=course)
+    return render(request, 'student/students.html', {'students': student_data, 'courses': courses})
 
 
 # Display individual student
@@ -77,4 +82,4 @@ def edit_student(request, id):
 
         return redirect('student')
 
-    return render(request, 'student/edit_student.html', {'student': std,'courses': Course,'is logged in': false})
+    return render(request, 'student/edit_student.html', {'student': std,'courses': Course,'is logged in': False})
